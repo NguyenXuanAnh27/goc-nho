@@ -1,0 +1,9 @@
+{
+  "name": "goc-nho-hai-ta",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i css/tailwind.input.css -o css/tailwind.css --minify",
+    "serve": "npx --yes serve ."
+  },
+  "devDependencies": { "tailwindcss": "^3.4.0" }
+}

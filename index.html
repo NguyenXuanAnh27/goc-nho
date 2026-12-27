@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF9F4">
+<meta name="description" content="Góc Nhỏ Hai Ta — không gian ngọt ngào để lưu giữ ngày yêu, lời nhắn, hẹn hò và những điều hai đứa muốn làm cùng nhau.">
+<title>Góc Nhỏ Hai Ta 💗</title>
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hai Ta">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<!-- tailwind.css phải đứng SAU app.css để class .hidden thắng .btn -->
+<link rel="stylesheet" href="css/tailwind.css">
+</head>
+<body>
+<div class="page-bg" aria-hidden="true">
+  <span class="bg-heart" style="left:4%;top:18%;animation-delay:-1s">♡</span>
+  <span class="bg-heart" style="left:92%;top:26%;animation-delay:-3s;font-size:34px">♡</span>
+  <span class="bg-heart" style="left:8%;top:74%;animation-delay:-5s;font-size:30px">♥</span>
+  <span class="bg-heart" style="left:88%;top:80%;animation-delay:-2s">♡</span>
+  <span class="bg-spark" style="left:20%;top:8%;animation-delay:-4s">✦</span>
+  <span class="bg-spark" style="left:76%;top:10%;animation-delay:-1.5s">✦</span>
+  <span class="bg-spark" style="left:52%;top:92%;animation-delay:-3.5s">✦</span>
+</div>
+
+<header class="site-header">
+  <div class="mx-auto flex h-[68px] w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+    <a href="#home" class="flex min-w-0 items-center gap-2.5" aria-label="Góc Nhỏ Hai Ta — về trang chủ">
+      <span class="brand-mark" id="brandMark" aria-hidden="true"></span>
+      <span class="flex min-w-0 flex-col leading-none">
+        <span class="font-script truncate text-[1.32rem] leading-tight text-wine sm:text-[1.6rem]">Góc Nhỏ Hai Ta</span>
+        <span class="mt-0.5 hidden text-[9.5px] font-semibold uppercase tracking-[.2em] text-muted sm:block">chuyện của chúng mình</span>
+      </span>
+    </a>
+    <nav id="desktopNav" class="hidden items-center gap-1 lg:flex" role="tablist" aria-label="Điều hướng chính"></nav>
+    <span class="flex items-center gap-2"><span class="sync-dot" id="syncDot" role="img" aria-label="Trạng thái đồng bộ"></span><span class="header-pill" title="Số ngày hai bạn đã bên nhau"><span class="text-rose-deep" aria-hidden="true">♥</span><span id="headerDays">0 ngày</span></span></span>
+  </div>
+</header>
+
+<main id="main" class="relative z-10 mx-auto w-full max-w-6xl px-4 pb-32 pt-6 sm:px-6 sm:pt-8 lg:pb-16">
+
+  <!-- ===== TRANG CHỦ ===== -->
+  <section id="panel-home" class="tab-panel" role="tabpanel" aria-labelledby="tab-desktop-home" tabindex="-1">
+    <div class="grid gap-5 lg:grid-cols-[minmax(0,1.18fr)_minmax(0,.82fr)]">
+      <div class="hero-card">
+        <div class="hero-inner flex h-full flex-col">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="eyebrow"><span class="text-rose-deep" aria-hidden="true">♥</span> Góc nhỏ của chúng mình</span>
+            <button type="button" class="btn btn-soft btn-sm" id="editCoupleBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              Chỉnh sửa
+            </button>
+          </div>
+          <div id="heroCouple" class="mt-6 sm:mt-7"></div>
+          <div class="mt-5 flex flex-col gap-4 sm:mt-6 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <div class="flex flex-wrap items-end gap-x-2.5 gap-y-1">
+                <span class="days-number" id="daysNumber">0</span>
+                <span class="days-unit mb-1.5">ngày bên nhau</span>
+              </div>
+              <p class="mt-2 text-sm text-muted" id="startDateText"></p>
+            </div>
+            <div class="ticker" aria-label="Thời gian đã bên nhau">
+              <div class="ticker-box"><span class="ticker-val" id="tHours">00</span><span class="ticker-unit">giờ</span></div>
+              <div class="ticker-box"><span class="ticker-val" id="tMins">00</span><span class="ticker-unit">phút</span></div>
+              <div class="ticker-box"><span class="ticker-val" id="tSecs">00</span><span class="ticker-unit">giây</span></div>
+            </div>
+          </div>
+          <div id="heroMoodChips" class="mt-5 flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+      <aside class="milestone-card" aria-label="Các cột mốc sắp tới">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-base font-bold text-wine">Sắp tới</h2>
+          <button type="button" class="btn btn-soft btn-sm" id="addEventBtn">+ Thêm ngày</button>
+        </div>
+        <div id="milestones" class="flex flex-col gap-2.5"></div>
+        <div class="quote-box">
+          <p class="quote-text">“Yêu nhau là mỗi ngày đều muốn kể cho nhau nghe một câu chuyện nhỏ.”</p>
+          <p class="mt-1 text-[11px] font-medium text-muted">— Góc Nhỏ Hai Ta</p>
+        </div>
+      </aside>
+    </div>
+
+    <section class="mt-10" aria-labelledby="moodHeading">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow"><span class="text-rose-deep" aria-hidden="true">♥</span> Tâm trạng hôm nay</span>
+          <h2 id="moodHeading" class="section-title mt-1.5">Hôm nay <span class="font-script font-normal text-rose-deep">hai ta</span> thấy thế nào?</h2>
+          <p class="section-sub mt-1.5">Chọn một biểu tượng cảm xúc và để lại một dòng ghi chú nhỏ cho người kia nhé.</p>
+        </div>
+        <span class="soft-badge" id="moodTodayBadge"></span>
+      </div>
+      <div id="moodCards" class="mt-5 grid gap-4 md:grid-cols-2"></div>
+    </section>
+
+    <div class="mt-8 grid gap-3 sm:grid-cols-3">
+      <button type="button" class="card group flex items-center gap-3 p-4 text-left transition duration-200 hover:-translate-y-0.5" data-goto="notes">
+        <span class="flex h-11 w-11 flex-none items-center justify-center rounded-2xl bg-[#FFF0F3] text-xl" aria-hidden="true">💌</span>
+        <span class="min-w-0 flex-1"><span class="block text-sm font-bold text-wine">Thả một lời nhắn</span><span class="block text-xs text-muted">Cho lời yêu vào lọ nhỏ</span></span>
+        <span class="text-rose-deep transition group-hover:translate-x-1" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card group flex items-center gap-3 p-4 text-left transition duration-200 hover:-translate-y-0.5" data-goto="roulette">
+        <span class="flex h-11 w-11 flex-none items-center justify-center rounded-2xl bg-[#FFF4E6] text-xl" aria-hidden="true">🎡</span>
+        <span class="min-w-0 flex-1"><span class="block text-sm font-bold text-wine">Quay vòng hẹn hò</span><span class="block text-xs text-muted">Để vũ trụ chọn giúp hai đứa</span></span>
+        <span class="text-rose-deep transition group-hover:translate-x-1" aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="card group flex items-center gap-3 p-4 text-left transition duration-200 hover:-translate-y-0.5" data-goto="bucket">
+        <span class="flex h-11 w-11 flex-none items-center justify-center rounded-2xl bg-[#F1ECFF] text-xl" aria-hidden="true">🌈</span>
+        <span class="min-w-0 flex-1"><span class="block text-sm font-bold text-wine">Tick thêm mục tiêu</span><span class="block text-xs text-muted">Cùng nhau làm nhiều điều hay</span></span>
+        <span class="text-rose-deep transition group-hover:translate-x-1" aria-hidden="true">→</span>
+      </button>
+    </div>
+  </section>
+  <!-- ===== LỌ LỜI NHẮN ===== -->
+  <section id="panel-notes" class="tab-panel" role="tabpanel" aria-labelledby="tab-desktop-notes" tabindex="-1">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">💌 Lọ lời nhắn yêu thương</span>
+        <h2 class="section-title mt-1.5">Những điều <span class="font-script font-normal text-rose-deep">chưa nói</span> hết</h2>
+        <p class="section-sub mt-1.5">Viết một lời ngọt ngào, thả vào lọ rồi để dành cho một ngày cần được sưởi ấm nhé.</p>
+      </div>
+    </div>
+    <div class="mt-6 grid gap-5 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
+      <aside class="card flex h-fit flex-col items-center p-5 text-center sm:p-6 lg:sticky lg:top-24">
+        <div class="jar-scene">
+          <div class="jar" id="jar">
+            <div class="jar-lid"></div>
+            <div class="jar-neck"></div>
+            <div class="jar-body">
+              <div class="jar-shine"></div>
+              <div class="jar-notes" id="jarNotes"></div>
+              <div class="jar-label">💌 <span id="jarCount">0</span> lời nhắn</div>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary btn-lg btn-block mt-4" id="drawNoteBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+          Rút 1 lời nhắn
+        </button>
+        <p class="mt-3 text-xs leading-relaxed text-muted">Mỗi lần rút là một lần mở lại kỷ niệm. Lời nhắn vẫn ở lại trong lọ, không mất đi đâu.</p>
+        <div class="divider-soft my-4 w-full"></div>
+        <p class="font-hand text-xl leading-snug text-wine">“Có điều gì muốn nói, cứ thả vào đây nhé.”</p>
+      </aside>
+      <div class="flex min-w-0 flex-col gap-5">
+        <div class="card p-5 sm:p-6">
+          <h3 class="text-base font-bold text-wine">Viết một lời nhắn</h3>
+          <form id="noteForm" class="mt-3 flex flex-col gap-3" novalidate>
+            <div id="noteAuthorGroup" class="flex flex-wrap items-center gap-2" role="group" aria-label="Người gửi"></div>
+            <div class="field">
+              <label class="label" for="noteText">Lời nhắn <span class="font-normal text-muted">(tối đa 240 ký tự)</span></label>
+              <textarea id="noteText" class="textarea" maxlength="240" rows="3" placeholder="Hôm nay anh/em muốn nói điều gì với người kia?..."></textarea>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="form-error" id="noteError" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></p>
+                <span class="char-count ml-auto" id="noteCount">0/240</span>
+              </div>
+            </div>
+            <div class="field"><label class="label" for="noteUnlock">Hẹn ngày mở <span class="font-normal text-muted">(không bắt buộc, người ấy chỉ thấy từ ngày này)</span></label><input type="date" id="noteUnlock" class="input"></div>
+            <div class="flex justify-end"><button type="submit" class="btn btn-primary" id="addNoteBtn">Thả vào lọ 💌</button></div>
+          </form>
+        </div>
+        <div class="card p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-3">
+            <h3 class="text-base font-bold text-wine">Tất cả lời nhắn <span class="soft-badge ml-1" id="notesBadge">0</span></h3>
+            <span class="hidden text-xs text-muted sm:inline">Mới nhất ở trên</span>
+          </div>
+          <div id="notesList" class="mt-4 grid gap-3 sm:grid-cols-2"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VÒNG QUAY ===== -->
+  <section id="panel-roulette" class="tab-panel" role="tabpanel" aria-labelledby="tab-desktop-roulette" tabindex="-1">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">🎡 Vòng quay hôm nay</span>
+        <h2 class="section-title mt-1.5">Hôm nay mình <span class="font-script font-normal text-rose-deep">ăn gì</span> / làm gì?</h2>
+        <p class="section-sub mt-1.5">Không cần đau đầu lựa chọn nữa — để vòng quay chọn giúp hai bạn một ý tưởng hẹn hò thật hợp gu.</p>
+      </div>
+    </div>
+    <div class="mt-6 grid gap-5 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,.92fr)]">
+      <div class="card flex h-fit flex-col items-center p-5 sm:p-7 lg:sticky lg:top-24">
+        <div class="wheel-stage">
+          <div class="wheel-pointer" aria-hidden="true">
+            <svg viewBox="0 0 46 56" fill="none"><path d="M23 55C23 55 3 33 3 19A20 20 0 0 1 43 19C43 33 23 55 23 55Z" fill="#B84063"/><circle cx="23" cy="19" r="12" fill="#FFF7F4"/><text x="23" y="25" text-anchor="middle" font-size="15" fill="#B84063">♥</text></svg>
+          </div>
+          <svg id="wheelSvg" class="wheel-svg" viewBox="0 0 400 400" role="img" aria-label="Vòng quay ý tưởng hẹn hò"></svg>
+        </div>
+        <button type="button" class="btn btn-primary btn-lg mt-5 min-w-[220px]" id="spinBtn">Quay ngay 🎡</button>
+        <p class="mt-3 text-center text-xs leading-relaxed text-muted">Mỗi lần quay, vòng quay sẽ chọn ngẫu nhiên một ý tưởng trong danh sách của hai bạn.</p>
+      </div>
+      <div class="flex min-w-0 flex-col gap-5">
+        <div class="card p-5 sm:p-6">
+          <h3 class="text-base font-bold text-wine">Kết quả hôm nay</h3>
+          <div id="rouletteResult" class="mt-3"></div>
+        </div>
+        <div class="card p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-base font-bold text-wine">Danh sách lựa chọn</h3>
+            <span class="soft-badge" id="wheelCountBadge">0/12</span>
+          </div>
+          <div id="wheelItems" class="soft-list mt-3"></div>
+          <form id="rouletteForm" class="mt-4 flex flex-col gap-2.5" novalidate>
+            <div class="flex gap-2">
+              <select id="rouletteEmoji" class="select" style="width:76px;flex:none;padding:.72rem .25rem;background-image:none;text-align:center;font-size:1.05rem" aria-label="Biểu tượng cho lựa chọn mới">
+                <option value="🎲">🎲</option><option value="🍲">🍲</option><option value="🎬">🎬</option><option value="☕">☕</option><option value="🌃">🌃</option><option value="🍳">🍳</option><option value="🧋">🧋</option><option value="🍣">🍣</option><option value="🧺">🧺</option><option value="🍕">🍕</option><option value="🍔">🍔</option><option value="🎳">🎳</option><option value="🎤">🎤</option><option value="🏖️">🏖️</option><option value="🚲">🚲</option><option value="🎨">🎨</option><option value="🎮">🎮</option><option value="🍰">🍰</option><option value="🌸">🌸</option>
+              </select>
+              <div class="min-w-0 flex-1">
+                <label class="sr-only" for="rouletteLabel">Lựa chọn mới</label>
+                <input id="rouletteLabel" class="input" type="text" maxlength="24" placeholder="Thêm ý tưởng hẹn hò / món ăn..." autocomplete="off">
+              </div>
+            </div>
+            <p class="form-error" id="rouletteError" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></p>
+            <button type="submit" class="btn btn-soft btn-block" id="addWheelBtn">+ Thêm vào vòng quay</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ===== BUCKET LIST ===== -->
+  <section id="panel-bucket" class="tab-panel" role="tabpanel" aria-labelledby="tab-desktop-bucket" tabindex="-1">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">🌈 Bucket list của hai đứa</span>
+        <h2 class="section-title mt-1.5">Những điều mình <span class="font-script font-normal text-rose-deep">sẽ làm</span> cùng nhau</h2>
+        <p class="section-sub mt-1.5">Mỗi mục tick xong là một mảnh ký ức được cất vào tủ. Từ từ thôi, miễn là cùng nhau.</p>
+      </div>
+    </div>
+    <div class="card mt-6 p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="text-base font-bold text-wine">Tiến độ hành trình</h3>
+          <p id="bucketCounts" class="mt-1 text-xs text-muted"></p>
+        </div>
+        <div class="flex items-baseline gap-1.5">
+          <span id="bucketPercent" class="text-3xl font-extrabold tracking-tight text-rose-deep">0%</span>
+          <span class="text-xs font-medium text-muted">hoàn thành</span>
+        </div>
+      </div>
+      <div class="progress-track mt-4" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Tiến độ hoàn thành bucket list" id="bucketProgress">
+        <div class="progress-fill" id="bucketProgressBar" style="width:0%"></div>
+      </div>
+      <p id="bucketMessage" class="mt-3 text-sm text-muted"></p>
+    </div>
+    <div class="mt-5 grid gap-5 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
+      <div class="card h-fit p-5 sm:p-6 lg:sticky lg:top-24">
+        <h3 class="text-base font-bold text-wine">Thêm mục tiêu mới</h3>
+        <form id="bucketForm" class="mt-3 flex flex-col gap-3.5" novalidate>
+          <div class="field">
+            <label class="label" for="bucketTitle">Hai đứa muốn làm gì cùng nhau?</label>
+            <input id="bucketTitle" class="input" type="text" maxlength="80" placeholder="Ví dụ: Cùng nhau ngắm cực quang..." autocomplete="off">
+          </div>
+          <fieldset class="field">
+            <legend class="label mb-1.5">Phân loại</legend>
+            <div class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2">
+              <label class="cat-radio"><input type="radio" name="bucketCat" value="travel" checked><span>✈️ Du lịch</span></label>
+              <label class="cat-radio"><input type="radio" name="bucketCat" value="food"><span>🍜 Ăn uống</span></label>
+              <label class="cat-radio"><input type="radio" name="bucketCat" value="experience"><span>🎢 Trải nghiệm</span></label>
+              <label class="cat-radio"><input type="radio" name="bucketCat" value="home"><span>🏡 Tổ ấm</span></label>
+              <label class="cat-radio"><input type="radio" name="bucketCat" value="learn"><span>📚 Học hỏi</span></label>
+              <label class="cat-radio"><input type="radio" name="bucketCat" value="other"><span>✨ Khác</span></label>
+            </div>
+          </fieldset>
+          <p class="form-error" id="bucketError" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></p>
+          <button type="submit" class="btn btn-primary btn-block">+ Thêm vào bucket list</button>
+        </form>
+      </div>
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="bucketFilters" class="flex flex-wrap gap-2" role="group" aria-label="Lọc mục tiêu"></div>
+          <span class="hidden text-xs text-muted sm:inline">Tick xong là có pháo giấy nha 🎉</span>
+        </div>
+        <div id="bucketList" class="mt-3 flex flex-col gap-2.5"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== QUÀ TẶNG ===== -->
+  <section id="panel-gifts" class="tab-panel" role="tabpanel" aria-labelledby="tab-desktop-gifts" tabindex="-1">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">🎁 Quà tặng & lời hứa ngọt ngào</span>
+        <h2 class="section-title mt-1.5">Trao nhau <span class="font-script font-normal text-rose-deep">yêu thương</span></h2>
+        <p class="section-sub mt-1.5">Một danh sách mong ước nhỏ xinh và những voucher tình yêu chỉ hai đứa mới hiểu.</p>
+      </div>
+    </div>
+    <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+      <div id="giftSubtabs" class="inline-flex max-w-full flex-wrap items-center gap-1 rounded-3xl border border-line bg-white/70 p-1 sm:rounded-full" role="tablist" aria-label="Quà tặng và voucher">
+        <button type="button" class="subtab" id="subtabWishlist" role="tab" aria-selected="true" aria-controls="giftPanelWishlist" data-gift-sub="wishlist"><span aria-hidden="true">🎁</span> Wishlist <span class="subtab-count" id="countWishlist">0</span></button>
+        <button type="button" class="subtab" id="subtabCoupons" role="tab" aria-selected="false" aria-controls="giftPanelCoupons" data-gift-sub="coupons" tabindex="-1"><span aria-hidden="true">🎟️</span> Voucher tình yêu <span class="subtab-count" id="countCoupons">0</span></button>
+      </div>
+    </div>
+
+    <div id="giftPanelWishlist" class="mt-5" role="tabpanel" aria-labelledby="subtabWishlist">
+      <div class="card p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-sm font-bold text-wine">Gợi ý & mong muốn</p>
+            <p class="mt-0.5 text-xs leading-relaxed text-muted" id="giftSummary"></p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" class="btn btn-ghost btn-sm hidden" id="clearGiftFilters">Xóa bộ lọc</button>
+            <button type="button" class="btn btn-primary btn-sm" id="addGiftBtn">+ Thêm món quà</button>
+          </div>
+        </div>
+        <div id="giftFilters" class="mt-4 flex flex-col gap-2.5"></div>
+      </div>
+      <div id="giftList" class="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3"></div>
+    </div>
+
+    <div id="giftPanelCoupons" class="mt-5 hidden" role="tabpanel" aria-labelledby="subtabCoupons">
+      <div class="card flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5">
+        <div>
+          <p class="text-sm font-bold text-wine">Voucher tình yêu</p>
+          <p class="mt-0.5 text-xs leading-relaxed text-muted" id="couponSummary"></p>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="addCouponBtn">+ Tạo voucher mới</button>
+      </div>
+      <div id="couponList" class="mt-4 grid gap-5 md:grid-cols-2 xl:grid-cols-3"></div>
+    </div>
+  </section>
+
+</main>
+<footer class="relative z-10 mx-auto w-full max-w-6xl px-4 pb-32 pt-2 text-center sm:px-6 lg:pb-10">
+  <div class="divider-soft mb-5"></div>
+  <p class="font-script text-lg text-wine">Góc Nhỏ Hai Ta</p>
+  <p class="mt-1 text-xs text-muted">Làm bằng cả trái tim 💗 · <span id="syncText">Đang khởi động...</span></p>
+  <div class="mt-2 flex flex-wrap justify-center gap-4">
+    <button type="button" class="footer-link" id="exportBtn">Tải bản sao lưu</button>
+    <label class="footer-link" style="cursor:pointer">Khôi phục từ bản sao lưu<input type="file" id="importFile" accept="application/json,.json" class="sr-only"></label>
+    <button type="button" class="footer-link" id="accountBtn">Đổi người dùng</button>
+  </div>
+</footer>
+
+<nav id="mobileNav" class="mobile-nav grid grid-cols-5 gap-1 lg:hidden" role="tablist" aria-label="Điều hướng chính"></nav>
+
+<!-- ===== MODAL: CHỈNH SỬA THÔNG TIN HAI ĐỨA ===== -->
+<div class="modal" id="coupleModal" data-modal aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-dialog lg" role="dialog" aria-modal="true" aria-labelledby="coupleModalTitle">
+    <button type="button" class="icon-btn modal-close" data-close-modal aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <h2 class="modal-title" id="coupleModalTitle">Chỉnh sửa góc nhỏ</h2>
+    <p class="modal-sub">Tên, ảnh đại diện và ngày bắt đầu yêu — để góc nhỏ luôn là của riêng hai bạn.</p>
+    <form id="coupleForm" class="mt-5 flex flex-col gap-4" novalidate>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="field">
+          <label class="label" for="editName1">Tên người thứ nhất</label>
+          <input class="input" id="editName1" type="text" maxlength="20" autocomplete="off" placeholder="Ví dụ: Minh">
+          <p class="label mt-1">Ảnh đại diện</p>
+          <div id="avatarPicker1" class="grid grid-cols-8 gap-1.5" role="group" aria-label="Chọn ảnh đại diện cho người thứ nhất"></div>
+          <label class="label mt-1" for="editBirthday1">Sinh nhật</label><input class="input" id="editBirthday1" type="date">
+        </div>
+        <div class="field">
+          <label class="label" for="editName2">Tên người thứ hai</label>
+          <input class="input" id="editName2" type="text" maxlength="20" autocomplete="off" placeholder="Ví dụ: Thư">
+          <p class="label mt-1">Ảnh đại diện</p>
+          <div id="avatarPicker2" class="grid grid-cols-8 gap-1.5" role="group" aria-label="Chọn ảnh đại diện cho người thứ hai"></div>
+          <label class="label mt-1" for="editBirthday2">Sinh nhật</label><input class="input" id="editBirthday2" type="date">
+        </div>
+      </div>
+      <div class="field">
+        <label class="label" for="editStartDate">Ngày bắt đầu yêu</label>
+        <input class="input" id="editStartDate" type="date">
+        <p class="text-[11px] leading-relaxed text-muted">Ngày bắt đầu không thể ở tương lai. Bộ đếm sẽ tự tính lại ngay khi bạn lưu.</p>
+      </div>
+      <p class="form-error" id="coupleError" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></p>
+      <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+        <button type="button" class="btn btn-ghost" data-close-modal>Hủy</button>
+        <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== MODAL: RÚT LỜI NHẮN ===== -->
+<div class="modal" id="noteModal" data-modal aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="noteModalTitle">
+    <button type="button" class="icon-btn modal-close" data-close-modal aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <h2 class="modal-title" id="noteModalTitle">Một lời nhắn từ trong lọ</h2>
+    <p class="modal-sub">Chậm lại một chút và đọc thật kỹ nhé.</p>
+    <div class="draw-stage mt-4">
+      <div class="draw-hearts" id="drawHearts" aria-hidden="true"></div>
+      <div class="envelope-art" aria-hidden="true"><div class="env-body"></div><div class="env-flap"></div><div class="env-seal">♥</div></div>
+      <div class="letter-card" id="drawLetter">
+        <div class="flex items-center gap-2.5">
+          <span class="avatar avatar-sm" id="drawAvatar">🐻</span>
+          <div class="min-w-0"><p class="text-sm font-bold text-wine" id="drawAuthor"></p><p class="text-[11px] text-muted" id="drawDate"></p></div>
+        </div>
+        <p class="mt-4 whitespace-pre-wrap break-words text-[1.02rem] leading-[1.8] text-ink" id="drawText"></p>
+        <p class="font-hand mt-4 text-right text-xl text-wine">— <span id="drawSign"></span></p>
+      </div>
+    </div>
+    <div class="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-center">
+      <button type="button" class="btn btn-soft" id="drawAgainBtn">Rút lời nhắn khác</button>
+      <button type="button" class="btn btn-primary" data-close-modal>Giữ thật kỹ ♥</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL: XÁC NHẬN ===== -->
+<div class="modal" id="confirmModal" data-modal aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-dialog sm" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMsg">
+    <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FFF0F3] text-2xl" id="confirmIcon" aria-hidden="true">🗑️</div>
+    <h2 class="modal-title mt-3 text-center" id="confirmTitle">Xác nhận</h2>
+    <p class="modal-sub mt-1.5 text-center" id="confirmMsg"></p>
+    <div class="mt-5 flex flex-col-reverse gap-2 sm:flex-row">
+      <button type="button" class="btn btn-soft flex-1" id="confirmCancel" data-close-modal>Để sau</button>
+      <button type="button" class="btn btn-primary flex-1" id="confirmOk">Đồng ý</button>
+    </div>
+  </div>
+</div>
+<!-- ===== MODAL: THÊM / SỬA MÓN QUÀ ===== -->
+<div class="modal" id="giftModal" data-modal aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="giftModalTitle">
+    <button type="button" class="icon-btn modal-close" data-close-modal aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <h2 class="modal-title" id="giftModalTitle">Thêm món quà</h2>
+    <p class="modal-sub">Một món quà nhỏ, một lời nhớ thương.</p>
+    <form id="giftForm" class="mt-5 flex flex-col gap-4" novalidate>
+      <div class="field">
+        <label class="label" for="giftName">Tên món quà</label>
+        <input class="input" id="giftName" type="text" maxlength="70" autocomplete="off" placeholder="Ví dụ: Nến thơm mùi hoa nhài">
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="field">
+          <label class="label" for="giftPrice">Giá dự kiến</label>
+          <div class="relative">
+            <input class="input pr-10" id="giftPrice" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+            <span class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-muted">đ</span>
+          </div>
+        </div>
+        <div class="field" id="giftStatusField">
+          <label class="label" for="giftStatus">Trạng thái</label>
+          <select class="select" id="giftStatus">
+            <option value="todo">Chưa mua</option>
+            <option value="bought">Đã mua</option>
+            <option value="given">Đã tặng</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label class="label" for="giftLink">Link tham khảo <span class="font-normal text-muted">(không bắt buộc)</span></label>
+        <input class="input" id="giftLink" type="url" inputmode="url" maxlength="500" autocomplete="off" placeholder="https://...">
+        <p class="text-[11px] leading-relaxed text-muted">Dán link sản phẩm để lần sau khỏi phải tìm lại nhé.</p>
+      </div>
+      <fieldset class="field">
+        <legend class="label mb-1.5">Người nhận</legend>
+        <div id="giftRecipients" class="grid grid-cols-2 gap-2"></div>
+      </fieldset>
+      <label class="flex items-center gap-2 text-sm text-wine" id="giftSecretField"><input type="checkbox" id="giftSecret"> 🤫 Giữ bí mật: người nhận không thấy món này</label>
+      <p class="form-error" id="giftError" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></p>
+      <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+        <button type="button" class="btn btn-ghost" data-close-modal>Hủy</button>
+        <button type="submit" class="btn btn-primary" id="giftSubmitBtn">Lưu món quà</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== MODAL: TẠO VOUCHER ===== -->
+<div class="modal" id="couponModal" data-modal aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="couponModalTitle">
+    <button type="button" class="icon-btn modal-close" data-close-modal aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <h2 class="modal-title" id="couponModalTitle">Tạo voucher tình yêu</h2>
+    <p class="modal-sub">Một lời hứa nhỏ, một đặc quyền riêng chỉ dành cho người kia.</p>
+    <form id="couponForm" class="mt-5 flex flex-col gap-4" novalidate>
+      <div class="field">
+        <label class="label" for="couponTitle">Tên voucher</label>
+        <input class="input" id="couponTitle" type="text" maxlength="60" autocomplete="off" placeholder="Ví dụ: 1 bữa ăn theo ý thích">
+      </div>
+      <div class="field">
+        <label class="label" for="couponDesc">Mô tả ngắn <span class="font-normal text-muted">(không bắt buộc)</span></label>
+        <textarea class="textarea" id="couponDesc" maxlength="120" rows="2" style="min-height:70px" placeholder="Ghi chú nhỏ để voucher thêm phần đáng yêu..."></textarea>
+      </div>
+      <div class="field">
+        <p class="label">Biểu tượng</p>
+        <div id="couponEmojiPicker" class="flex flex-wrap gap-1.5" role="group" aria-label="Chọn biểu tượng cho voucher"></div>
+      </div>
+      <div class="field">
+        <p class="label">Màu thẻ</p>
+        <div id="couponThemePicker" class="flex flex-wrap gap-2" role="group" aria-label="Chọn màu thẻ voucher"></div>
+      </div>
+      <p class="form-error" id="couponError" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg><span></span></p>
+      <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+        <button type="button" class="btn btn-ghost" data-close-modal>Hủy</button>
+        <button type="submit" class="btn btn-primary">Tạo voucher</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== MODAL: XÁC NHẬN DÙNG VOUCHER ===== -->
+<div class="modal" id="couponUseModal" data-modal aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-dialog sm" role="dialog" aria-modal="true" aria-labelledby="couponUseTitle" aria-describedby="couponUseDesc">
+    <div class="text-center">
+      <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FFF0F3] text-2xl" aria-hidden="true">💝</div>
+      <h2 class="modal-title mt-3" id="couponUseTitle">Dùng voucher này nhé?</h2>
+      <p class="modal-sub mt-1.5" id="couponUseDesc">Sau khi dùng, voucher sẽ được đánh dấu đã sử dụng. Bạn vẫn có thể cấp lại bất cứ lúc nào.</p>
+    </div>
+    <div id="couponUsePreview" class="mt-4"></div>
+    <div class="mt-5 flex flex-col-reverse gap-2 sm:flex-row">
+      <button type="button" class="btn btn-soft flex-1" data-close-modal>Để sau</button>
+      <button type="button" class="btn btn-primary flex-1" id="couponUseConfirm">Dùng ngay 💕</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="eventModal" data-modal aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="eventModalTitle">
+    <button type="button" class="icon-btn modal-close" data-close-modal aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <h2 class="modal-title" id="eventModalTitle">Ngày đặc biệt</h2>
+    <form id="eventForm" class="mt-4 flex flex-col gap-3" novalidate>
+      <div class="field"><label class="label" for="eventTitle">Tên ngày</label><input class="input" id="eventTitle" maxlength="40" autocomplete="off" placeholder="Ví dụ: Ngày đầu gặp nhau"></div>
+      <div class="field"><label class="label" for="eventDate">Ngày</label><input class="input" id="eventDate" type="date"></div>
+      <label class="flex items-center gap-2 text-sm text-wine"><input type="checkbox" id="eventYearly" checked> Lặp lại hằng năm</label>
+      <p class="form-error" id="eventError" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span></span></p>
+      <button type="submit" class="btn btn-primary">Thêm</button>
+    </form>
+    <div id="eventList" class="soft-list mt-4"></div>
+  </div>
+</div>
+
+<div class="modal" id="photoModal" data-modal aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-dialog lg" role="dialog" aria-modal="true" aria-label="Xem ảnh">
+    <button type="button" class="icon-btn modal-close" data-close-modal aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <img id="photoBig" alt="Ảnh kỷ niệm" class="mt-10 w-full rounded-2xl">
+    <button type="button" class="btn btn-danger-soft btn-block mt-3" id="photoDelete">Xóa ảnh này</button>
+  </div>
+</div>
+
+<div class="gate" id="loginGate">
+  <form id="loginForm" class="card flex w-full max-w-sm flex-col gap-3 p-6" novalidate>
+    <h2 class="modal-title">Góc Nhỏ Hai Ta 💗</h2>
+    <p class="modal-sub">Đăng nhập một lần, lần sau app tự nhớ.</p>
+    <div class="field"><label class="label" for="loginEmail">Email</label><input class="input" id="loginEmail" type="email" autocomplete="username"></div>
+    <div class="field"><label class="label" for="loginPass">Mật khẩu</label><input class="input" id="loginPass" type="password" autocomplete="current-password"></div>
+    <p class="form-error" id="loginError" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg><span></span></p>
+    <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Vào góc nhỏ</button>
+  </form>
+</div>
+
+<div class="gate" id="whoGate">
+  <div class="card flex w-full max-w-sm flex-col gap-3 p-6 text-center">
+    <h2 class="modal-title">Máy này là của ai?</h2>
+    <p class="modal-sub">App dùng để ghi đúng tên người gửi và giữ bất ngờ cho người kia.</p>
+    <div id="whoOptions" class="grid grid-cols-2 gap-2"></div>
+  </div>
+</div>
+
+<div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="false"></div>
+<canvas id="confettiCanvas" aria-hidden="true"></canvas>
+<script src="vendor/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/records.js"></script>
+<script src="js/photos.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/app.js"></script>
+<script src="js/features.js"></script>
+</body>
+</html>

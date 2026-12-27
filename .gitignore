@@ -1,0 +1,4 @@
+node_modules/
+goc-nho-sao-luu-*.json
+.env*
+.DS_Store
